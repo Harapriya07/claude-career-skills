@@ -1,6 +1,6 @@
 ---
 name: status-update
-description: Write the user's standup, daily, weekly or sprint status update from what actually happened, pulled from their GitHub activity (PRs opened, merged and reviewed, issues), Todoist (completed, Doing and Blocked tasks) and anything they add, in their voice and ready to paste into Slack or wherever they post it. Use whenever the user says "write my standup", "what did I do yesterday / this week?", "weekly update", "status update for my manager", "sprint summary", "what should I say in standup?", or invokes /status-update.
+description: Write the user's standup, daily, weekly or sprint status update from what actually happened, pulled from their GitHub activity (PRs opened, merged and reviewed, issues), Todoist (completed, Doing and Blocked tasks) and anything they add, ready to paste into Slack or wherever they post it. Use whenever the user says "write my standup", "what did I do yesterday / this week?", "weekly update", "status update for my manager", "sprint summary", "what should I say in standup?", or invokes /status-update.
 ---
 
 # Status update
