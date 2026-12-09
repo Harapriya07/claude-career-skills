@@ -14,6 +14,7 @@ import json
 import pathlib
 import re
 import sys
+from personal_terms import compile_personal_terms
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 failures = []
@@ -81,15 +82,9 @@ except OSError:
 terms_file = ROOT / "tests" / "personal_terms.txt"
 
 if terms_file.exists():
-    terms = [
-        line.strip()
-        for line in terms_file.read_text().splitlines()
-        if line.strip() and not line.strip().startswith("#")
-    ]
+    pattern = compile_personal_terms(terms_file)
 
-    if terms:
-        pattern = re.compile("|".join(re.escape(t) for t in terms), re.I)
-
+    if pattern:
         for f in ROOT.rglob("*"):
             if f.is_file() and ".git" not in f.parts and f != terms_file and f.name != "LICENSE":
                 for n, line in enumerate(f.read_text(errors="ignore").splitlines(), 1):
