@@ -42,7 +42,7 @@ query($pid:ID!, $endCursor:String){ node(id:$pid){ ... on ProjectV2 { items(firs
     .data.node.items.nodes[]
     | select((.fieldValueByName.name // "" | ascii_downcase) == ($column | ascii_downcase))
     | select(.content.state == "OPEN" and ((.content.repository.nameWithOwner // "") | ascii_downcase) == ($repo | ascii_downcase))
-    | select($author == "@all" or .content.author.login == $author)
+    | select($author == "@all" or ((.content.author.login // "") | ascii_downcase) == ($author | ascii_downcase))
     | [.content.number, .content.author.login, .content.createdAt[0:10],
        ([.content.labels.nodes[].name] | join(",")), .content.title, .id] | @tsv
   '
